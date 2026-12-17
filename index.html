@@ -350,7 +350,7 @@ function renderProducts(catId, filterCompany){
       <div class="product-card" onclick="toggleDetails('${p.id}')">
         <div class="prod-header">
           <span class="prod-name">${p.name}</span>
-          <span class="prod-size">${p.size}${pricePerKg(p,lastPurchase)}</span>
+          <span class="prod-size">${p.size}${unitPrice(p,lastPurchase)}</span>
         </div>
         <div class="prod-summary">
           <span>${companies.map(c=>companyBadge(c)).join(' ')}</span>
@@ -382,10 +382,12 @@ function renderPurchaseRows(purchases){
     `).join('');
 }
 
-function pricePerKg(product, lastPurchase){
-  if(product.category !== 'fertilizers') return '';
-  if(!lastPurchase) return '';
-  return ` · ₪${lastPurchase.price.toLocaleString('he-IL',{maximumFractionDigits:0})}`;
+function unitPrice(product, lastPurchase){
+  if(!lastPurchase || !lastPurchase.price) return '';
+  const p = lastPurchase.price;
+  const fmt = p % 1 === 0 ? p.toLocaleString('he-IL',{maximumFractionDigits:0})
+    : p.toLocaleString('he-IL',{maximumFractionDigits:1});
+  return ` · ₪${fmt}/${lastPurchase.unit||'יח\''}`;
 }
 
 function companyBadge(c){
@@ -444,7 +446,7 @@ searchInput.addEventListener('input', function(){
       <div class="product-card" onclick="toggleDetails('${p.id}')">
         <div class="prod-header">
           <span class="prod-name">${highlighted}</span>
-          <span class="prod-size">${p.size}</span>
+          <span class="prod-size">${p.size}${unitPrice(p,lastPurchase)}</span>
         </div>
         <div class="prod-summary">
           <span style="font-size:12px;background:#f1f8e9;padding:2px 6px;border-radius:4px">${cat?cat.name:''}</span>
