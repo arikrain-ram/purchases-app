@@ -3,7 +3,7 @@
   "categories": [
     {"id": "fertilizers", "name": "דשנים וחומרי הזנה", "icon": "🌱", "color": "#4caf50"},
     {"id": "pesticides", "name": "חומרי הדברה", "icon": "🛡️", "color": "#ff9800"},
-    {"id": "spray", "name": "חומרי ריסוס", "icon": "💧", "color": "#2196f3"},
+
     {"id": "irrigation", "name": "השקיה וצנרת", "icon": "🚿", "color": "#00bcd4"},
     {"id": "cleaning", "name": "חומרי ניקוי", "icon": "🧹", "color": "#9c27b0"},
     {"id": "supplies", "name": "ציוד ומתכלים", "icon": "🔧", "color": "#795548"},
@@ -272,7 +272,7 @@
       "id": "barak",
       "name": "ברק",
       "size": "5 ליטר",
-      "category": "spray",
+      "category": "pesticides",
       "purchases": [
         {"company": "המשביר", "date": "2023-12-20", "qty": 4, "unit": "יח'", "price": 175, "total": 700, "invoice": "130136725"},
         {"company": "המשביר", "date": "2024-04-04", "qty": 2, "unit": "יח'", "price": 175, "total": 350, "invoice": "130137730"},
@@ -285,7 +285,7 @@
       "id": "mishtakh-bibi",
       "name": "משטח ביבי",
       "size": "5 ליטר",
-      "category": "spray",
+      "category": "pesticides",
       "purchases": [
         {"company": "המשביר", "date": "2024-01-19", "qty": 4, "unit": "יח'", "price": 150, "total": 600, "invoice": "130136961"},
         {"company": "המשביר", "date": "2024-03-15", "qty": 2, "unit": "יח'", "price": 150, "total": 300, "invoice": "130137419"},
@@ -297,7 +297,7 @@
       "id": "laguna",
       "name": "לגונה שמן לבן",
       "size": "25 ליטר",
-      "category": "spray",
+      "category": "pesticides",
       "purchases": [
         {"company": "המשביר", "date": "2023-12-07", "qty": 1, "unit": "יח'", "price": 318, "total": 318, "invoice": "130136725"}
       ]

@@ -350,7 +350,7 @@ function renderProducts(catId, filterCompany){
       <div class="product-card" onclick="toggleDetails('${p.id}')">
         <div class="prod-header">
           <span class="prod-name">${p.name}</span>
-          <span class="prod-size">${p.size}</span>
+          <span class="prod-size">${p.size}${pricePerKg(p,lastPurchase)}</span>
         </div>
         <div class="prod-summary">
           <span>${companies.map(c=>companyBadge(c)).join(' ')}</span>
@@ -380,6 +380,16 @@ function renderPurchaseRows(purchases){
       </div>
       ${pu.note?`<div style="font-size:11px;color:var(--muted);padding:0 0 4px">${pu.note}</div>`:''}
     `).join('');
+}
+
+function pricePerKg(product, lastPurchase){
+  if(product.category !== 'fertilizers') return '';
+  const m = product.size.match(/([\d.]+)\s*קג/);
+  if(!m) return '';
+  const kg = parseFloat(m[1]);
+  if(!kg || !lastPurchase) return '';
+  const ppk = lastPurchase.price / kg;
+  return ` · ₪${ppk.toFixed(1)}/קג`;
 }
 
 function companyBadge(c){
