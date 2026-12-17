@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2e7d32">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>קניות חקלאיות</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#e8f5e9;--card:#ffffff;--text:#1b5e20;--muted:#6b6b6b;
+  --border:#c8e6c9;--accent:#2e7d32;--accent-light:#66bb6a;
+  --frame:#a5d6a7;--shadow:rgba(0,0,0,0.08);
+  --cat-radius:16px;--card-radius:12px;
+}
+body{
+  font-family:system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text);
+  max-width:520px;margin:0 auto;min-height:100dvh;
+  padding:0 12px 80px;direction:rtl;
+  -webkit-tap-highlight-color:transparent;
+}
+/* Header */
+.app-header{
+  position:sticky;top:0;z-index:100;
+  background:var(--accent);color:#fff;
+  margin:0 -12px;padding:14px 16px 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.app-header h1{font-size:18px;font-weight:700;flex:1}
+.header-btn{
+  background:none;border:none;color:#fff;font-size:22px;
+  cursor:pointer;padding:4px;line-height:1;
+}
+.back-btn{display:none}
+
+/* Search bar */
+.search-wrap{
+  margin:12px 0;position:relative;
+}
+.search-wrap input{
+  width:100%;padding:10px 40px 10px 12px;
+  border:2px solid var(--frame);border-radius:10px;
+  background:#fff;font-size:15px;direction:rtl;
+  outline:none;transition:border-color .2s;
+}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-icon{
+  position:absolute;right:12px;top:50%;
+  transform:translateY(-50%);font-size:18px;
+  color:var(--muted);pointer-events:none;
+}
+.search-clear{
+  position:absolute;left:10px;top:50%;
+  transform:translateY(-50%);font-size:18px;
+  color:var(--muted);cursor:pointer;
+  background:none;border:none;display:none;
+}
+
+/* Category tiles */
+.cat-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-top:8px;
+}
+.cat-tile{
+  background:var(--card);border:2px solid var(--frame);
+  border-radius:var(--cat-radius);padding:20px 14px;
+  text-align:center;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+  text-decoration:none;color:var(--text);
+}
+.cat-tile:active{transform:scale(0.97)}
+.cat-tile:hover{box-shadow:0 4px 12px var(--shadow)}
+.cat-icon{font-size:36px;display:block;margin-bottom:8px}
+.cat-name{font-size:15px;font-weight:600}
+.cat-count{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Stats row */
+.stats-row{
+  display:flex;gap:8px;margin:16px 0 8px;
+}
+.stat-box{
+  flex:1;background:var(--card);border:2px solid var(--frame);
+  border-radius:10px;padding:10px;text-align:center;
+}
+.stat-num{font-size:22px;font-weight:700;color:var(--accent)}
+.stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Product list */
+.product-list{margin-top:8px}
+.product-card{
+  background:var(--card);border:2px solid var(--frame);
+  border-radius:var(--card-radius);padding:14px;
+  margin-bottom:10px;cursor:pointer;
+  transition:box-shadow .15s;
+}
+.product-card:hover{box-shadow:0 3px 10px var(--shadow)}
+.product-card.highlight{
+  animation:flash .6s ease;
+}
+@keyframes flash{
+  0%,100%{background:var(--card)}
+  50%{background:#fff9c4}
+}
+.prod-header{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;margin-bottom:6px;
+}
+.prod-name{font-size:16px;font-weight:700}
+.prod-size{
+  font-size:12px;color:var(--muted);
+  background:#f1f8e9;padding:2px 8px;border-radius:6px;
+  white-space:nowrap;
+}
+.prod-summary{
+  display:flex;gap:12px;font-size:13px;color:var(--muted);
+  margin-top:4px;flex-wrap:wrap;
+}
+.prod-summary span{display:flex;align-items:center;gap:3px}
+
+/* Purchase details (expanded) */
+.purchase-details{
+  display:none;margin-top:10px;
+  border-top:1px solid var(--border);padding-top:10px;
+}
+.purchase-details.open{display:block}
+.purchase-row{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:7px 0;
+  border-bottom:1px solid #f0f0f0;
+  font-size:13px;
+}
+.purchase-row:last-child{border-bottom:none}
+.purchase-company{
+  font-weight:600;padding:2px 8px;border-radius:6px;
+  font-size:12px;
+}
+.company-amir{background:#e3f2fd;color:#1565c0}
+.company-mashbir{background:#fce4ec;color:#c62828}
+.purchase-date{color:var(--muted)}
+.purchase-qty{color:var(--text)}
+.purchase-price{font-weight:600;color:var(--accent)}
+
+/* Search results */
+.search-results{margin-top:8px}
+.no-results{
+  text-align:center;padding:40px 20px;
+  color:var(--muted);font-size:15px;
+}
+
+/* Install banner */
+.install-banner{
+  display:none;position:fixed;bottom:50px;
+  left:50%;transform:translateX(-50%);
+  width:calc(100% - 32px);max-width:496px;
+  background:var(--accent);color:#fff;
+  padding:12px 16px;border-radius:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.2);
+  z-index:200;text-align:center;
+  font-size:14px;cursor:pointer;
+}
+.install-banner .close-banner{
+  position:absolute;left:10px;top:8px;
+  background:none;border:none;color:#fff;
+  font-size:18px;cursor:pointer;
+}
+
+/* Version bar */
+.status-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  text-align:center;font-size:11px;
+  color:var(--muted);background:var(--bg);
+  padding:6px;border-top:1px solid var(--border);
+}
+
+/* Company filter tabs */
+.filter-tabs{
+  display:flex;gap:6px;margin:10px 0;
+}
+.filter-tab{
+  padding:6px 14px;border-radius:8px;
+  border:2px solid var(--frame);background:var(--card);
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.filter-tab.active{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <button class="header-btn back-btn" id="backBtn" onclick="goHome()">&#8594;</button>
+  <h1 id="headerTitle">קניות חקלאיות</h1>
+</div>
+
+<!-- HOME VIEW -->
+<div id="homeView">
+  <div class="search-wrap">
+    <span class="search-icon">&#128269;</span>
+    <input type="text" id="searchInput" placeholder="חיפוש חומר..." autocomplete="off">
+    <button class="search-clear" id="searchClear" onclick="clearSearch()">&#10005;</button>
+  </div>
+
+  <div id="searchResults" class="search-results" style="display:none"></div>
+
+  <div id="homeContent">
+    <div class="stats-row" id="statsRow"></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</div>
+
+<!-- CATEGORY VIEW -->
+<div id="categoryView" style="display:none">
+  <div class="filter-tabs" id="filterTabs">
+    <button class="filter-tab active" data-filter="all" onclick="setFilter('all')">הכל</button>
+    <button class="filter-tab" data-filter="המשביר" onclick="setFilter('המשביר')">המשביר</button>
+    <button class="filter-tab" data-filter="עמיר" onclick="setFilter('עמיר')">עמיר</button>
+  </div>
+  <div class="product-list" id="productList"></div>
+</div>
+
+<!-- INSTALL BANNER -->
+<div class="install-banner" id="installBanner" onclick="installApp()">
+  <button class="close-banner" onclick="event.stopPropagation();hideInstall()">&#10005;</button>
+  &#128229; התקן את האפליקציה למסך הבית
+</div>
+
+<div class="status-bar" id="appVersion"></div>
+
+<script>
+let DATA = null;
+let currentCategory = null;
+let currentFilter = 'all';
+let deferredPrompt = null;
+
+// Load data
+async function loadData(){
+  try{
+    const r = await fetch('data.json?t='+Date.now());
+    DATA = await r.json();
+    renderHome();
+    checkVersion();
+  }catch(e){
+    document.getElementById('catGrid').innerHTML =
+      '<p style="text-align:center;padding:40px;color:var(--muted)">שגיאה בטעינת נתונים</p>';
+  }
+}
+
+function checkVersion(){
+  fetch('version.json?t='+Date.now())
+    .then(r=>r.json())
+    .then(v=>{
+      const d = new Date();
+      const ds = d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'});
+      document.getElementById('appVersion').textContent =
+        `גרסה ${v.version} · ${ds}`;
+    }).catch(()=>{});
+}
+
+// Render home
+function renderHome(){
+  if(!DATA) return;
+  const grid = document.getElementById('catGrid');
+  const stats = document.getElementById('statsRow');
+
+  // Stats
+  const totalProducts = DATA.products.length;
+  const totalPurchases = DATA.products.reduce((s,p)=>s+p.purchases.length,0);
+  const totalSpent = DATA.products.reduce((s,p)=>
+    s+p.purchases.reduce((ss,pu)=>ss+pu.total,0),0);
+
+  stats.innerHTML = `
+    <div class="stat-box">
+      <div class="stat-num">${totalProducts}</div>
+      <div class="stat-label">מוצרים</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">${totalPurchases}</div>
+      <div class="stat-label">קניות</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">${(totalSpent/1000).toFixed(0)}K</div>
+      <div class="stat-label">סה"כ &#8362;</div>
+    </div>
+  `;
+
+  // Categories
+  grid.innerHTML = DATA.categories.map(cat=>{
+    const count = DATA.products.filter(p=>p.category===cat.id).length;
+    return `
+      <div class="cat-tile" onclick="openCategory('${cat.id}')">
+        <span class="cat-icon">${cat.icon}</span>
+        <div class="cat-name">${cat.name}</div>
+        <div class="cat-count">${count} מוצרים</div>
+      </div>`;
+  }).join('');
+}
+
+// Open category
+function openCategory(catId){
+  currentCategory = catId;
+  currentFilter = 'all';
+  const cat = DATA.categories.find(c=>c.id===catId);
+
+  document.getElementById('homeView').style.display = 'none';
+  document.getElementById('categoryView').style.display = 'block';
+  document.getElementById('headerTitle').textContent = cat.name;
+  document.getElementById('backBtn').style.display = 'block';
+
+  // Reset filter tabs
+  document.querySelectorAll('.filter-tab').forEach(t=>{
+    t.classList.toggle('active', t.dataset.filter==='all');
+  });
+
+  renderProducts(catId);
+}
+
+function setFilter(f){
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t=>{
+    t.classList.toggle('active', t.dataset.filter===f);
+  });
+  renderProducts(currentCategory);
+}
+
+function renderProducts(catId, filterCompany){
+  const list = document.getElementById('productList');
+  let products = DATA.products.filter(p=>p.category===catId);
+  const fc = filterCompany || currentFilter;
+
+  list.innerHTML = products.map(p=>{
+    let purchases = p.purchases;
+    if(fc !== 'all'){
+      purchases = purchases.filter(pu=>pu.company===fc);
+    }
+    if(purchases.length === 0 && fc !== 'all') return '';
+
+    const totalSpent = purchases.reduce((s,pu)=>s+pu.total,0);
+    const lastPurchase = purchases.sort((a,b)=>b.date.localeCompare(a.date))[0];
+    const companies = [...new Set(purchases.map(pu=>pu.company))];
+
+    return `
+      <div class="product-card" onclick="toggleDetails('${p.id}')">
+        <div class="prod-header">
+          <span class="prod-name">${p.name}</span>
+          <span class="prod-size">${p.size}</span>
+        </div>
+        <div class="prod-summary">
+          <span>${companies.map(c=>companyBadge(c)).join(' ')}</span>
+          <span>&#128197; ${formatDate(lastPurchase.date)}</span>
+          <span>&#8362;${totalSpent.toLocaleString('he-IL',{maximumFractionDigits:0})}</span>
+        </div>
+        <div class="purchase-details" id="det-${p.id}">
+          ${renderPurchaseRows(purchases)}
+        </div>
+      </div>`;
+  }).filter(Boolean).join('');
+
+  if(!list.innerHTML.trim()){
+    list.innerHTML = '<div class="no-results">אין מוצרים בקטגוריה זו</div>';
+  }
+}
+
+function renderPurchaseRows(purchases){
+  return purchases
+    .sort((a,b)=>b.date.localeCompare(a.date))
+    .map(pu=>`
+      <div class="purchase-row">
+        <span class="purchase-company ${pu.company==='עמיר'?'company-amir':'company-mashbir'}">${pu.company}</span>
+        <span class="purchase-date">${formatDate(pu.date)}</span>
+        <span class="purchase-qty">${pu.qty} ${pu.unit||'יח\''}</span>
+        <span class="purchase-price">&#8362;${pu.total.toLocaleString('he-IL',{maximumFractionDigits:0})}</span>
+      </div>
+      ${pu.note?`<div style="font-size:11px;color:var(--muted);padding:0 0 4px">${pu.note}</div>`:''}
+    `).join('');
+}
+
+function companyBadge(c){
+  const cls = c==='עמיר'?'company-amir':'company-mashbir';
+  return `<span class="purchase-company ${cls}">${c}</span>`;
+}
+
+function toggleDetails(id){
+  const el = document.getElementById('det-'+id);
+  if(el) el.classList.toggle('open');
+}
+
+function goHome(){
+  currentCategory = null;
+  document.getElementById('homeView').style.display = 'block';
+  document.getElementById('categoryView').style.display = 'none';
+  document.getElementById('headerTitle').textContent = 'קניות חקלאיות';
+  document.getElementById('backBtn').style.display = 'none';
+  clearSearch();
+}
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+
+searchInput.addEventListener('input', function(){
+  const q = this.value.trim();
+  searchClear.style.display = q ? 'block' : 'none';
+
+  if(!q){
+    document.getElementById('searchResults').style.display = 'none';
+    document.getElementById('homeContent').style.display = 'block';
+    return;
+  }
+
+  document.getElementById('searchResults').style.display = 'block';
+  document.getElementById('homeContent').style.display = 'none';
+
+  const results = DATA.products.filter(p=>
+    p.name.includes(q) || p.size.includes(q)
+  );
+
+  const container = document.getElementById('searchResults');
+  if(results.length === 0){
+    container.innerHTML = '<div class="no-results">לא נמצאו תוצאות</div>';
+    return;
+  }
+
+  container.innerHTML = results.map(p=>{
+    const cat = DATA.categories.find(c=>c.id===p.category);
+    const totalSpent = p.purchases.reduce((s,pu)=>s+pu.total,0);
+    const lastPurchase = p.purchases.sort((a,b)=>b.date.localeCompare(a.date))[0];
+    const highlighted = highlightMatch(p.name, q);
+
+    return `
+      <div class="product-card" onclick="toggleDetails('${p.id}')">
+        <div class="prod-header">
+          <span class="prod-name">${highlighted}</span>
+          <span class="prod-size">${p.size}</span>
+        </div>
+        <div class="prod-summary">
+          <span style="font-size:12px;background:#f1f8e9;padding:2px 6px;border-radius:4px">${cat?cat.name:''}</span>
+          <span>&#128197; ${formatDate(lastPurchase.date)}</span>
+          <span>&#8362;${totalSpent.toLocaleString('he-IL',{maximumFractionDigits:0})}</span>
+        </div>
+        <div class="purchase-details" id="det-${p.id}">
+          ${renderPurchaseRows(p.purchases)}
+        </div>
+      </div>`;
+  }).join('');
+});
+
+function highlightMatch(text, query){
+  const idx = text.indexOf(query);
+  if(idx === -1) return text;
+  return text.slice(0,idx) +
+    '<mark style="background:#fff59d;padding:0 2px;border-radius:3px">' +
+    text.slice(idx, idx+query.length) + '</mark>' +
+    text.slice(idx+query.length);
+}
+
+function clearSearch(){
+  searchInput.value = '';
+  searchClear.style.display = 'none';
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('homeContent').style.display = 'block';
+}
+
+function formatDate(d){
+  const [y,m,day] = d.split('-');
+  return `${day}/${m}/${y.slice(2)}`;
+}
+
+// PWA Install
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'block';
+});
+
+function installApp(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(()=>{
+    deferredPrompt = null;
+    hideInstall();
+  });
+}
+
+function hideInstall(){
+  document.getElementById('installBanner').style.display = 'none';
+}
+
+window.addEventListener('appinstalled', hideInstall);
+
+// Service worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+// Init
+loadData();
+</script>
+</body>
+</html>

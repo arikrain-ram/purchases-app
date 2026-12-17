@@ -1,0 +1,531 @@
+{
+  "lastUpdated": "2026-12-17",
+  "categories": [
+    {"id": "fertilizers", "name": "דשנים וחומרי הזנה", "icon": "🌱", "color": "#4caf50"},
+    {"id": "pesticides", "name": "חומרי הדברה", "icon": "🛡️", "color": "#ff9800"},
+    {"id": "spray", "name": "חומרי ריסוס", "icon": "💧", "color": "#2196f3"},
+    {"id": "irrigation", "name": "השקיה וצנרת", "icon": "🚿", "color": "#00bcd4"},
+    {"id": "cleaning", "name": "חומרי ניקוי", "icon": "🧹", "color": "#9c27b0"},
+    {"id": "supplies", "name": "ציוד ומתכלים", "icon": "🔧", "color": "#795548"},
+    {"id": "misc", "name": "שונות", "icon": "📦", "color": "#607d8b"}
+  ],
+  "products": [
+    {
+      "id": "dashen-23-7-23",
+      "name": "דשן 23-7-23",
+      "size": "25 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-12-17", "qty": 8, "unit": "שק", "price": 130, "total": 1040, "invoice": "130136725"},
+        {"company": "המשביר", "date": "2024-12-18", "qty": 8, "unit": "שק", "price": 126, "total": 1008, "invoice": "130140489"}
+      ]
+    },
+    {
+      "id": "amon-gafri",
+      "name": "אמון גפרתי",
+      "size": "25 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-05-05", "qty": 5, "unit": "שק", "price": 87.38, "total": 436.88, "invoice": "130138064", "note": "0.125 טון"},
+        {"company": "המשביר", "date": "2024-08-01", "qty": 16, "unit": "שק", "price": 58.75, "total": 940, "invoice": "130139225", "note": "0.4 טון"},
+        {"company": "המשביר", "date": "2024-09-13", "qty": 10, "unit": "שק", "price": 87.38, "total": 873.75, "invoice": "130139582", "note": "0.25 טון"},
+        {"company": "המשביר", "date": "2024-10-30", "qty": 3, "unit": "שק", "price": 87.38, "total": 262.13, "invoice": "130139872", "note": "0.075 טון"},
+        {"company": "עמיר", "date": "2025-04-04", "qty": 8, "unit": "שק", "price": 87.38, "total": 699, "invoice": "SI25613000722", "note": "0.2 טון"},
+        {"company": "עמיר", "date": "2025-05-07", "qty": 5, "unit": "שק", "price": 87.38, "total": 436.88, "invoice": "SI25613001057", "note": "0.125 טון"}
+      ]
+    },
+    {
+      "id": "khankat-eshlagn",
+      "name": "חנקת אשלגן",
+      "size": "25 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-05-02", "qty": 4, "unit": "שק", "price": 95, "total": 380, "invoice": "130138064"},
+        {"company": "המשביר", "date": "2024-05-08", "qty": 6, "unit": "שק", "price": 105, "total": 630, "invoice": "130138064"},
+        {"company": "המשביר", "date": "2024-08-01", "qty": 8, "unit": "שק", "price": 95, "total": 760, "invoice": "130139225"},
+        {"company": "המשביר", "date": "2024-09-13", "qty": 5, "unit": "שק", "price": 98, "total": 490, "invoice": "130139582"},
+        {"company": "המשביר", "date": "2024-10-30", "qty": 3, "unit": "שק", "price": 98, "total": 294, "invoice": "130139872"},
+        {"company": "עמיר", "date": "2025-04-04", "qty": 5, "unit": "שק", "price": 88, "total": 440, "invoice": "SI25613000722"},
+        {"company": "עמיר", "date": "2025-05-07", "qty": 5, "unit": "שק", "price": 90, "total": 450, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "micro-barzel",
+      "name": "מיקרו ברזל 6%",
+      "size": "5 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-11-07", "qty": 3, "unit": "יח'", "price": 160, "total": 480, "invoice": "130136466"},
+        {"company": "המשביר", "date": "2024-02-26", "qty": 3, "unit": "יח'", "price": 160, "total": 480, "invoice": "130137182"},
+        {"company": "עמיר", "date": "2025-03-11", "qty": 3, "unit": "יח'", "price": 159, "total": 477, "invoice": "SI25613000442"}
+      ]
+    },
+    {
+      "id": "micro-combi",
+      "name": "מיקרו קומבי",
+      "size": "5 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-08-01", "qty": 1, "unit": "יח'", "price": 199, "total": 199, "invoice": "130139225"},
+        {"company": "המשביר", "date": "2024-09-13", "qty": 2, "unit": "יח'", "price": 199, "total": 398, "invoice": "130139582"}
+      ]
+    },
+    {
+      "id": "khomtsa-zarkhit",
+      "name": "חומצה זרחתית",
+      "size": "15 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-07-01", "qty": 2, "unit": "יח'", "price": 98, "total": 196, "invoice": "130138830"},
+        {"company": "עמיר", "date": "2025-05-23", "qty": 2, "unit": "יח'", "price": 115, "total": 230, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "khomtsat-melakh",
+      "name": "חומצת מלח 32%",
+      "size": "35 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-08-05", "qty": 1, "unit": "יח'", "price": 125, "total": 125, "invoice": "130139225"},
+        {"company": "עמיר", "date": "2025-03-28", "qty": 2, "unit": "יח'", "price": 130, "total": 260, "invoice": "SI25613000442"}
+      ]
+    },
+    {
+      "id": "calcium-nitrat",
+      "name": "קלציום ניטרת",
+      "size": "25 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-11-03", "qty": 2, "unit": "שק", "price": 110, "total": 220, "invoice": "130136466"}
+      ]
+    },
+    {
+      "id": "urea",
+      "name": "אוריאה לחקלאות",
+      "size": "25 קג",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-04-02", "qty": 5, "unit": "שק", "price": 107.93, "total": 539.63, "invoice": "130137730", "note": "0.125 טון"}
+      ]
+    },
+    {
+      "id": "oded-plastic",
+      "name": "עודד פלסטיק",
+      "size": "10 ליטר",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-05-02", "qty": 4, "unit": "יח'", "price": 124, "total": 496, "invoice": "130138064"}
+      ]
+    },
+    {
+      "id": "oded-plus",
+      "name": "עודד פלוס קנקן",
+      "size": "10 ליטר",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-05-05", "qty": 4, "unit": "יח'", "price": 140, "total": 560, "invoice": "130138064"}
+      ]
+    },
+    {
+      "id": "bio-kf30",
+      "name": "דשן ביולוגי KF 30",
+      "size": "5 ליטר",
+      "category": "fertilizers",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-04-04", "qty": 2, "unit": "יח'", "price": 78, "total": 156, "invoice": "130137730"}
+      ]
+    },
+    {
+      "id": "teldor",
+      "name": "טלדור",
+      "size": "1 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-11-20", "qty": 6, "unit": "יח'", "price": 224, "total": 1344, "invoice": "130136466"},
+        {"company": "המשביר", "date": "2024-04-04", "qty": 1, "unit": "יח'", "price": 220, "total": 220, "invoice": "130137730"},
+        {"company": "המשביר", "date": "2024-12-04", "qty": 15, "unit": "יח'", "price": 210, "total": 3150, "invoice": "130140489"}
+      ]
+    },
+    {
+      "id": "nemkor",
+      "name": "נמקור 400",
+      "size": "10 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "עמיר", "date": "2025-05-15", "qty": 1, "unit": "יח'", "price": 800, "total": 800, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "viva",
+      "name": "ויוה",
+      "size": "5 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "עמיר", "date": "2025-05-15", "qty": 1, "unit": "יח'", "price": 597, "total": 597, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "kodkod",
+      "name": "קודקוד",
+      "size": "5 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "עמיר", "date": "2025-04-06", "qty": 2, "unit": "יח'", "price": 150, "total": 300, "invoice": "SI25613000722"},
+        {"company": "עמיר", "date": "2025-05-15", "qty": 3, "unit": "יח'", "price": 150, "total": 450, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "typhoon",
+      "name": "טייפון",
+      "size": "20 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-04-02", "qty": 1, "unit": "יח'", "price": 255, "total": 255, "invoice": "130137730"},
+        {"company": "המשביר", "date": "2024-07-29", "qty": 1, "unit": "יח'", "price": 230, "total": 230, "invoice": "130138830"},
+        {"company": "עמיר", "date": "2025-05-29", "qty": 1, "unit": "יח'", "price": 195, "total": 195, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "inder",
+      "name": "אינדר",
+      "size": "5 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-12-04", "qty": 2, "unit": "יח'", "price": 1015, "total": 2030, "invoice": "130140489"}
+      ]
+    },
+    {
+      "id": "vydate",
+      "name": "ויידט 10L",
+      "size": "10 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-03-15", "qty": 1, "unit": "יח'", "price": 610, "total": 610, "invoice": "130137419"},
+        {"company": "המשביר", "date": "2024-08-07", "qty": 1, "unit": "יח'", "price": 585, "total": 585, "invoice": "130139225"}
+      ]
+    },
+    {
+      "id": "kohinor",
+      "name": "קוהינור",
+      "size": "5 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-03-15", "qty": 2, "unit": "יח'", "price": 205, "total": 410, "invoice": "130137419"},
+        {"company": "המשביר", "date": "2024-04-02", "qty": 1, "unit": "יח'", "price": 205, "total": 205, "invoice": "130137730"}
+      ]
+    },
+    {
+      "id": "alboit",
+      "name": "אלבועית",
+      "size": "1 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-11-21", "qty": 1, "unit": "יח'", "price": 75, "total": 75, "invoice": "130136466"}
+      ]
+    },
+    {
+      "id": "blis-380",
+      "name": "בליס 380",
+      "size": "5 קג",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-11-07", "qty": 2, "unit": "יח'", "price": 1600, "total": 3200, "invoice": "130136466"}
+      ]
+    },
+    {
+      "id": "canon-50",
+      "name": "קנון 50%",
+      "size": "10 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-05-02", "qty": 2, "unit": "יח'", "price": 180, "total": 360, "invoice": "130138064"}
+      ]
+    },
+    {
+      "id": "aminofilik",
+      "name": "אמינופיליק",
+      "size": "5 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-05-21", "qty": 1, "unit": "יח'", "price": 134, "total": 134, "invoice": "130138064"}
+      ]
+    },
+    {
+      "id": "diorex",
+      "name": "דיאורקס",
+      "size": "5 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-12-20", "qty": 1, "unit": "יח'", "price": 206, "total": 206, "invoice": "130136725"}
+      ]
+    },
+    {
+      "id": "benton",
+      "name": "בנטון",
+      "size": "5 ליטר",
+      "category": "pesticides",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-08-28", "qty": 1, "unit": "יח'", "price": 425, "total": 425, "invoice": "130139225"}
+      ]
+    },
+    {
+      "id": "barak",
+      "name": "ברק",
+      "size": "5 ליטר",
+      "category": "spray",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-12-20", "qty": 4, "unit": "יח'", "price": 175, "total": 700, "invoice": "130136725"},
+        {"company": "המשביר", "date": "2024-04-04", "qty": 2, "unit": "יח'", "price": 175, "total": 350, "invoice": "130137730"},
+        {"company": "המשביר", "date": "2024-08-04", "qty": 2, "unit": "יח'", "price": 175, "total": 350, "invoice": "130139225"},
+        {"company": "המשביר", "date": "2024-09-23", "qty": 2, "unit": "יח'", "price": 175, "total": 350, "invoice": "130139582"},
+        {"company": "המשביר", "date": "2024-12-04", "qty": 7, "unit": "יח'", "price": 135, "total": 945, "invoice": "130140489"}
+      ]
+    },
+    {
+      "id": "mishtakh-bibi",
+      "name": "משטח ביבי",
+      "size": "5 ליטר",
+      "category": "spray",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-01-19", "qty": 4, "unit": "יח'", "price": 150, "total": 600, "invoice": "130136961"},
+        {"company": "המשביר", "date": "2024-03-15", "qty": 2, "unit": "יח'", "price": 150, "total": 300, "invoice": "130137419"},
+        {"company": "המשביר", "date": "2024-04-02", "qty": 4, "unit": "יח'", "price": 150, "total": 600, "invoice": "130137730"},
+        {"company": "המשביר", "date": "2024-09-23", "qty": 2, "unit": "יח'", "price": 150, "total": 300, "invoice": "130139582"}
+      ]
+    },
+    {
+      "id": "laguna",
+      "name": "לגונה שמן לבן",
+      "size": "25 ליטר",
+      "category": "spray",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-12-07", "qty": 1, "unit": "יח'", "price": 318, "total": 318, "invoice": "130136725"}
+      ]
+    },
+    {
+      "id": "eco-force",
+      "name": "אקו פורס א.כביסה",
+      "size": "10 קג",
+      "category": "cleaning",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-11-20", "qty": 1, "unit": "יח'", "price": 77, "total": 77, "invoice": "130136466"},
+        {"company": "המשביר", "date": "2024-05-21", "qty": 2, "unit": "יח'", "price": 77, "total": 154, "invoice": "130138064"},
+        {"company": "המשביר", "date": "2024-10-02", "qty": 2, "unit": "יח'", "price": 77, "total": 154, "invoice": "130139872"}
+      ]
+    },
+    {
+      "id": "textool-ultra",
+      "name": "טקסטול אולטרא 36%",
+      "size": "5 קג",
+      "category": "cleaning",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-11-20", "qty": 1, "unit": "יח'", "price": 71, "total": 71, "invoice": "130136466"},
+        {"company": "המשביר", "date": "2024-06-16", "qty": 2, "unit": "יח'", "price": 71, "total": 142, "invoice": "130138453"},
+        {"company": "המשביר", "date": "2024-10-02", "qty": 3, "unit": "יח'", "price": 71, "total": 213, "invoice": "130139872"}
+      ]
+    },
+    {
+      "id": "tsinor-16-75-pe",
+      "name": "צנור 16-75 PE קשיח",
+      "size": "מטר",
+      "category": "irrigation",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-10-15", "qty": 12, "unit": "מטר", "price": 20.12, "total": 241.44, "invoice": "130139872"}
+      ]
+    },
+    {
+      "id": "tsinor-10-25-pa",
+      "name": "צנור 10-25 פא קשיח",
+      "size": "מטר",
+      "category": "irrigation",
+      "purchases": [
+        {"company": "עמיר", "date": "2025-04-07", "qty": 50, "unit": "מטר", "price": 2.31, "total": 115.5, "invoice": "SI25613000722"}
+      ]
+    },
+    {
+      "id": "tsinor-16-75-netifim",
+      "name": "צנור 16-75 נטפים",
+      "size": "מטר",
+      "category": "irrigation",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-12-06", "qty": 50, "unit": "מטר", "price": 20.12, "total": 1006, "invoice": "130136725"}
+      ]
+    },
+    {
+      "id": "gomit-saifen",
+      "name": "גומית סייפן",
+      "size": "1/2 קג",
+      "category": "irrigation",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-04-28", "qty": 42, "unit": "יח'", "price": 10.5, "total": 441, "invoice": "130137730"},
+        {"company": "המשביר", "date": "2024-10-13", "qty": 50, "unit": "יח'", "price": 12, "total": 600, "invoice": "130139872"}
+      ]
+    },
+    {
+      "id": "teflon",
+      "name": "טפלון",
+      "size": "יח'",
+      "category": "irrigation",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-04-28", "qty": 10, "unit": "יח'", "price": 2.9, "total": 29, "invoice": "130137730"},
+        {"company": "עמיר", "date": "2025-05-07", "qty": 10, "unit": "יח'", "price": 2.9, "total": 29, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "hunter-pgp",
+      "name": "הנטר ממטיר P.G.P",
+      "size": "יח'",
+      "category": "irrigation",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-12-18", "qty": 4, "unit": "יח'", "price": 48.5, "total": 194, "invoice": "130140489", "note": "הוחזר"}
+      ]
+    },
+    {
+      "id": "zvit-25x25",
+      "name": "זוית 25X25",
+      "size": "יח'",
+      "category": "irrigation",
+      "purchases": [
+        {"company": "עמיר", "date": "2025-04-07", "qty": 3, "unit": "יח'", "price": 24.55, "total": 73.65, "invoice": "SI25613000722", "note": "50% הנחה"}
+      ]
+    },
+    {
+      "id": "mekhabr-shen-16",
+      "name": "מחבר שן גבת 16-16",
+      "size": "יח'",
+      "category": "irrigation",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-06-16", "qty": 100, "unit": "יח'", "price": 0.7, "total": 70, "invoice": "130138453"}
+      ]
+    },
+    {
+      "id": "bonzo",
+      "name": "בונזו מזון כלבים",
+      "size": "17 קג",
+      "category": "misc",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-01-28", "qty": 2, "unit": "שק", "price": 180, "total": 360, "invoice": "130136961"},
+        {"company": "המשביר", "date": "2024-08-28", "qty": 1, "unit": "שק", "price": 180, "total": 180, "invoice": "130139225"},
+        {"company": "המשביר", "date": "2024-10-30", "qty": 1, "unit": "שק", "price": 180, "total": 180, "invoice": "130139872"},
+        {"company": "עמיר", "date": "2025-04-06", "qty": 1, "unit": "שק", "price": 185, "total": 185, "invoice": "SI25613000722"}
+      ]
+    },
+    {
+      "id": "seret-devek",
+      "name": "סרט דבק 48-132",
+      "size": "יח'",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-05-20", "qty": 70, "unit": "יח'", "price": 8.9, "total": 623, "invoice": "130138064"}
+      ]
+    },
+    {
+      "id": "kfafot-bd",
+      "name": "כפפות בד כותנה",
+      "size": "זוג",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-01-21", "qty": 24, "unit": "זוג", "price": 2.5, "total": 60, "invoice": "130136961"},
+        {"company": "המשביר", "date": "2024-07-29", "qty": 24, "unit": "זוג", "price": 2.5, "total": 60, "invoice": "130138830"},
+        {"company": "עמיר", "date": "2025-05-23", "qty": 24, "unit": "זוג", "price": 2.5, "total": 60, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "kfafot-menukad",
+      "name": "כפפות בד מנוקד",
+      "size": "זוג",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-07-29", "qty": 24, "unit": "זוג", "price": 2.5, "total": 60, "invoice": "130138830"},
+        {"company": "עמיר", "date": "2025-05-29", "qty": 36, "unit": "זוג", "price": 2.5, "total": 90, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "etz-mekhuta-1-5x4",
+      "name": "עץ מחוטא 1.5X4 לייסטים",
+      "size": "מטר",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-01-21", "qty": 100, "unit": "מטר", "price": 1.35, "total": 135, "invoice": "130136961"},
+        {"company": "המשביר", "date": "2024-08-05", "qty": 100, "unit": "מטר", "price": 1.35, "total": 135, "invoice": "130139225"},
+        {"company": "עמיר", "date": "2025-05-23", "qty": 100, "unit": "מטר", "price": 1.4, "total": 140, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "etz-mekhuta-4x5",
+      "name": "עץ מחוטא 4X5",
+      "size": "מטר",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-12-06", "qty": 48, "unit": "מטר", "price": 4.2, "total": 201.6, "invoice": "130136725"}
+      ]
+    },
+    {
+      "id": "masmer",
+      "name": "מסמר ראש כפול 6",
+      "size": "קג",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-01-21", "qty": 1, "unit": "קג", "price": 59, "total": 59, "invoice": "130136961"},
+        {"company": "עמיר", "date": "2025-05-23", "qty": 1, "unit": "קג", "price": 55, "total": 55, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "makhat-plastic",
+      "name": "מחט פלסטיק לרשת",
+      "size": "יח'",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-03-04", "qty": 1500, "unit": "יח'", "price": 0.225, "total": 337.5, "invoice": "130137419", "note": "10% הנחה"},
+        {"company": "המשביר", "date": "2024-05-09", "qty": 1000, "unit": "יח'", "price": 0.225, "total": 225, "invoice": "130138064", "note": "10% הנחה"}
+      ]
+    },
+    {
+      "id": "khevel",
+      "name": "חבל 6 מ\"מ",
+      "size": "500 מטר",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-07-16", "qty": 1, "unit": "גליל", "price": 265.5, "total": 265.5, "invoice": "130138830", "note": "10% הנחה"}
+      ]
+    },
+    {
+      "id": "reshet-mazikim",
+      "name": "רשת נגד מזיקים 50 מש",
+      "size": "מ\"ר",
+      "category": "supplies",
+      "purchases": [
+        {"company": "עמיר", "date": "2025-05-29", "qty": 15, "unit": "מ\"ר", "price": 5, "total": 75, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "makhsanit-sapir",
+      "name": "מחסנית חד פעמית לספיר",
+      "size": "יח'",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-12-20", "qty": 1, "unit": "יח'", "price": 135, "total": 135, "invoice": "130136725"},
+        {"company": "עמיר", "date": "2025-05-25", "qty": 1, "unit": "יח'", "price": 150, "total": 150, "invoice": "SI25613001057"}
+      ]
+    },
+    {
+      "id": "griz-silicon",
+      "name": "גריז סיליקון PG-21",
+      "size": "יח'",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2023-12-08", "qty": 2, "unit": "יח'", "price": 63.83, "total": 127.66, "invoice": "130136725", "note": "35% הנחה"},
+        {"company": "המשביר", "date": "2024-09-23", "qty": 2, "unit": "יח'", "price": 71.47, "total": 142.94, "invoice": "130139582", "note": "30% הנחה"}
+      ]
+    },
+    {
+      "id": "amudei-gader",
+      "name": "עמודי גדר 2.0 מ'",
+      "size": "יח'",
+      "category": "supplies",
+      "purchases": [
+        {"company": "המשביר", "date": "2024-09-13", "qty": 6, "unit": "יח'", "price": 22, "total": 132, "invoice": "130139582"}
+      ]
+    }
+  ]
+}
