@@ -384,12 +384,8 @@ function renderPurchaseRows(purchases){
 
 function pricePerKg(product, lastPurchase){
   if(product.category !== 'fertilizers') return '';
-  const m = product.size.match(/([\d.]+)\s*קג/);
-  if(!m) return '';
-  const kg = parseFloat(m[1]);
-  if(!kg || !lastPurchase) return '';
-  const ppk = lastPurchase.price / kg;
-  return ` · ₪${ppk.toFixed(1)}/קג`;
+  if(!lastPurchase) return '';
+  return ` · ₪${lastPurchase.price.toLocaleString('he-IL',{maximumFractionDigits:0})}`;
 }
 
 function companyBadge(c){
